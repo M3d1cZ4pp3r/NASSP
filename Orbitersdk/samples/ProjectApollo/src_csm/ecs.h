@@ -162,7 +162,7 @@ public:
 	virtual ~O2SMSupply();
 
 	void Init(h_Tank *o2sm, h_Tank *o2mr, h_Tank *o2st, h_Tank *o2rp, h_Tank *o2rpo, h_Pipe *o2rpop,
-		      RotationalSwitch *smv, RotationalSwitch *stv, RotationalSwitch *rpv,
+		      h_Tank *o2smf, RotationalSwitch *smv, RotationalSwitch *stv, RotationalSwitch *rpv,
 			  CircuitBrakerSwitch *mra, CircuitBrakerSwitch *mrb, PanelSwitchItem *eo2v,
 			  PanelSwitchItem *ro2v, RotationalSwitch *strv);
 	void SystemTimestep(double simdt);
@@ -176,6 +176,7 @@ protected:
 	h_Tank *o2SurgeTank;
 	h_Tank *o2RepressPackage;
 	h_Tank *o2RepressPackageOutlet;
+	h_Tank *o2SupplyManifold;
 	h_Pipe *o2RepressPackageOutletPipe;
 	RotationalSwitch *smSupplyValve;
 	RotationalSwitch *surgeTankValve;

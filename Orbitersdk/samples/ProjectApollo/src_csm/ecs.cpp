@@ -537,6 +537,7 @@ O2SMSupply::O2SMSupply() {
 
 	o2SMSupply = NULL;
 	o2MainRegulator = NULL;
+	o2SupplyManifold = NULL;
 	o2SurgeTank = NULL;
 	o2RepressPackage = NULL;
 	smSupplyValve = NULL;
@@ -552,12 +553,13 @@ O2SMSupply::~O2SMSupply() {
 }
 
 void O2SMSupply::Init(h_Tank *o2sm, h_Tank *o2mr, h_Tank *o2st, h_Tank *o2rp, h_Tank *o2rpo, h_Pipe *o2rpop,
-					  RotationalSwitch *smv, RotationalSwitch *stv, RotationalSwitch *rpv,
+					  h_Tank *o2smf, RotationalSwitch *smv, RotationalSwitch *stv, RotationalSwitch *rpv,
 					  CircuitBrakerSwitch *mra, CircuitBrakerSwitch *mrb, PanelSwitchItem *eo2v,
 					  PanelSwitchItem *ro2v, RotationalSwitch *strv) {
 
 	o2SMSupply = o2sm;	
 	o2MainRegulator = o2mr;
+	o2SupplyManifold = o2smf;
 	o2SurgeTank = o2st;
 	o2RepressPackage = o2rp;
 	o2RepressPackageOutlet = o2rpo;
@@ -666,6 +668,10 @@ void O2SMSupply::SystemTimestep(double simdt) {
 			o2MainRegulatorVoid = false;
 		}
 	}
+
+	// Workaround since O2 would condense inside the regulator and messes up the pressure regulation
+	o2MainRegulator->BoilAllAndSetTemp(285);
+	o2SupplyManifold->BoilAllAndSetTemp(285);
 
 	// Repress package outlet
 	o2RepressPackage->BoilAllAndSetTemp(285);	//Needs to be done later by a heat exchanger

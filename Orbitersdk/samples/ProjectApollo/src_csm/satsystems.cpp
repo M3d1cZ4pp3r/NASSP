@@ -450,8 +450,8 @@ void Saturn::SystemsInit() {
 	O2SMSupply.Init((h_Tank *) Panelsdk.GetPointerByString("HYDRAULIC:O2SMSUPPLY"), (h_Tank *) Panelsdk.GetPointerByString("HYDRAULIC:O2MAINREGULATOR"), 
 		            (h_Tank *) Panelsdk.GetPointerByString("HYDRAULIC:O2SURGETANK"),(h_Tank *) Panelsdk.GetPointerByString("HYDRAULIC:O2REPRESSPACKAGE"), 
 					(h_Tank *) Panelsdk.GetPointerByString("HYDRAULIC:O2REPRESSPACKAGEOUTLET"), (h_Pipe *) Panelsdk.GetPointerByString("HYDRAULIC:O2REPRESSPACKAGEOUTLETPIPE3"),
-					&OxygenSMSupplyRotary, &OxygenSurgeTankRotary, &OxygenRepressPackageRotary, &O2MainRegulatorASwitch, &O2MainRegulatorBSwitch,
-					&HatchEmergencyO2ValveSwitch, &HatchRepressO2ValveSwitch, &OxygenSurgeTankValveRotary);
+					(h_Tank *) Panelsdk.GetPointerByString("HYDRAULIC:O2SUPPLYMANIFOLD"), &OxygenSMSupplyRotary, &OxygenSurgeTankRotary, &OxygenRepressPackageRotary, 
+					&O2MainRegulatorASwitch, &O2MainRegulatorBSwitch, &HatchEmergencyO2ValveSwitch, &HatchRepressO2ValveSwitch, &OxygenSurgeTankValveRotary);
 
 	CMTunnel = (h_Pipe *)Panelsdk.GetPointerByString("HYDRAULIC:CSMTUNNELUNDOCKED");
 
@@ -1423,6 +1423,23 @@ void Saturn::SystemsTimestep(double simt, double simdt, double mjd) {
 
 	//sprintf(oapiDebugString(), "Main A Volts: %.4f Main A Current: %.4f AC 2 B Volts: %.4f", MainBusA->Voltage(), MainBusA->Current(), ACBus2PhaseB.Voltage());
 */
+
+	h_Tank *dbgO2SMSupply = (h_Tank *)Panelsdk.GetPointerByString("HYDRAULIC:O2SMSUPPLY");
+	h_Tank *dbgO2MainReg = (h_Tank *)Panelsdk.GetPointerByString("HYDRAULIC:O2MAINREGULATOR");
+	h_Tank *dbgO2Manifold = (h_Tank *)Panelsdk.GetPointerByString("HYDRAULIC:O2SUPPLYMANIFOLD");
+	h_Pipe *dbgO2MainRegOutlet = (h_Pipe *)Panelsdk.GetPointerByString("HYDRAULIC:O2MAINREGULATOROUTLET");
+	h_Pipe *dbgEmerCabinReg = (h_Pipe *)Panelsdk.GetPointerByString("HYDRAULIC:EMERGENCYCABINPRESSUREREGULATOR");
+
+	if (dbgO2SMSupply && dbgO2MainReg && dbgO2Manifold && dbgO2MainRegOutlet && dbgEmerCabinReg) {
+		h_substance &dbgMainRegO2 = dbgO2MainReg->space.composition[SUBSTANCE_O2];
+		h_substance &dbgManifoldO2 = dbgO2Manifold->space.composition[SUBSTANCE_O2];
+
+		sprintf(oapiDebugString(), "REG liq %.1f gas %.1f p %.1f T %.1f | MANF liq %.1f gas %.1f p %.1f T %.1f | O2FLOW %.2f EMER %.2f Pmax %.1f | SM p %.1f",
+			dbgMainRegO2.mass - dbgMainRegO2.vapor_mass, dbgMainRegO2.vapor_mass, dbgO2MainReg->space.Press * PSI, dbgO2MainReg->space.Temp,
+			dbgManifoldO2.mass - dbgManifoldO2.vapor_mass, dbgManifoldO2.vapor_mass, dbgO2Manifold->space.Press * PSI, dbgO2Manifold->space.Temp,
+			dbgO2MainRegOutlet->flow * LBH, dbgEmerCabinReg->flow * LBH, dbgEmerCabinReg->P_max * PSI,
+			dbgO2SMSupply->space.Press * PSI);
+	}
 
 #ifdef _DEBUG
 
