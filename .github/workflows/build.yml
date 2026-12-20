@@ -4,7 +4,7 @@ name: CMake on a single platform
 
 on:
   push:
-    branches: [ "CMake-Alpha" ]
+    branches: [ "SoundRework" ]
 
 env:
   run: FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true
@@ -12,7 +12,7 @@ env:
   GH_TOKEN: ${{github.token}}
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
   BUILD_TYPE: RelWithDebInfo
-  BUILD_NAME: NASSP-V9.0-Folgers-Alpha-${{github.run_number}}
+  BUILD_NAME: NASSP-V9.0-SoundRework-Alpha-${{github.run_number}}
 
 jobs:
   build:
