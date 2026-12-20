@@ -235,7 +235,7 @@ void CautionWarningSystem::PushMasterAlarm()
 		MasterAlarmSound.stop();
 		SetMasterAlarm(false);
 	}
-	ButtonSound.play(NOLOOP);
+	ButtonSound.restart(NOLOOP);
 }
 
 

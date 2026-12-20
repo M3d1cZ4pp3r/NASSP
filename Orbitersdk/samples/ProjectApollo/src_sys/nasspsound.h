@@ -76,9 +76,12 @@
 #define CREWDEAD_SOUND				"crewdead.wav"
 #define RCSFIRE_SOUND				"attfire40stereo_mod.wav"
 #define RCSSUSTAIN_SOUND			"attsustain40stereo1_mod.WAV"
+#define RCSSHUT_SOUND         "attshut40stereo_mod.wav"
 #define HATCHOPEN_SOUND				"hatch_open.wav"
 #define HATCHCLOSE_SOUND			"hatch_close.wav"
 #define LM_MASTERALARM_SOUND	    "alarm_lm.wav"
 #define MAIN_ENGINES_SOUND		    "Main Engines.wav"
+
+#define RCSSHUT_SOUND_DELAY			0.05	// Real time from RCS ignition to the shut sound
 
 #define SOUND_DIRECTORY				"ProjectApollo"

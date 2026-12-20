@@ -109,6 +109,8 @@ public:
 	void setFlags(int fl);
 	void clearFlags(int fl);
 	bool play(int flags = NOLOOP, double volume = 1.0, int frequency = NULL);
+	bool restart(int flags = NOLOOP, double volume = 1.0, int frequency = NULL);
+
 	void stop();
 	void done();
 	void SetSoundData(SoundData *s);

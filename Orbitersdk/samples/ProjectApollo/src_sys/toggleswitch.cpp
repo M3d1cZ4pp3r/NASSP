@@ -339,13 +339,13 @@ bool TwoPositionSwitch::DoCheckMouseClick(int event, int mx, int my) {
 		if ((!Sideways && my > (y + (height / 2.0))) || (Sideways && mx < (x + (width / 2.0)))) {
 			if (state != TOGGLESWITCH_DOWN) {
 				SwitchTo(TOGGLESWITCH_DOWN,true);
-				Sclick.play();
+				Sclick.restart();
 			}
 		}
 		else {
 			if (state != TOGGLESWITCH_UP) {
 				SwitchTo(TOGGLESWITCH_UP,true);
-				Sclick.play();
+				Sclick.restart();
 			}
 		}
 	}
@@ -383,7 +383,7 @@ void TwoPositionSwitch::VesimSwitchTo(int newState)
 {
 	if (newState != state) {
 		SwitchTo(newState, true);
-		Sclick.play();
+		Sclick.restart();
 	}
 }
 
@@ -472,10 +472,10 @@ void TwoPositionSwitch::SetState(int value)
 {
 	if (!delayTime) {
 		if (SwitchTo(value))
-			Sclick.play();
+			Sclick.restart();
 	} else {
 		if (SwitchTo(value, true)) {
-			Sclick.play();
+			Sclick.restart();
 			doTimeStep = true;
 			resetTime = switchRow->panelSwitches->lastexecutedtime + delayTime;
 		}
@@ -569,13 +569,13 @@ bool ThreePosSwitch::CheckMouseClick(int event, int mx, int my) {
 		if ((Sideways == 0 && my > (y + (height / 2.0))) || (Sideways == 1 && mx < (x + (width / 2.0))) || (Sideways == 2 && mx > (x + (width / 2.0)))) {
 			if (state > 0) {
 				SwitchTo(state - 1, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 		}
 		else {
 			if (state < 2) {
 				SwitchTo(state + 1, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 		}
 
@@ -707,7 +707,7 @@ bool FivePosSwitch::CheckMouseClick(int event, int mx, int my) {
 			// Down
 			if(state != FIVEPOSSWITCH_DOWN){
 				SwitchTo(FIVEPOSSWITCH_DOWN, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -715,7 +715,7 @@ bool FivePosSwitch::CheckMouseClick(int event, int mx, int my) {
 			// Up
 			if (state != FIVEPOSSWITCH_UP) {
 				SwitchTo(FIVEPOSSWITCH_UP, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -723,7 +723,7 @@ bool FivePosSwitch::CheckMouseClick(int event, int mx, int my) {
 			// Right
 			if (state != FIVEPOSSWITCH_RIGHT) {
 				SwitchTo(FIVEPOSSWITCH_RIGHT, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -731,14 +731,14 @@ bool FivePosSwitch::CheckMouseClick(int event, int mx, int my) {
 			// Left
 			if (state != FIVEPOSSWITCH_LEFT) {
 				SwitchTo(FIVEPOSSWITCH_LEFT, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
 		// Otherwise
 		if (state != FIVEPOSSWITCH_CENTER) {
 			SwitchTo(FIVEPOSSWITCH_CENTER, true);
-			Sclick.play();
+			Sclick.restart();
 		}
 	} else if (IsSpringLoaded() && event == PANEL_MOUSE_LBUP && !IsHeld()) {		
 		if (springLoaded == SPRINGLOADEDSWITCH_DOWN)   SwitchTo(FIVEPOSSWITCH_DOWN,true);
@@ -775,7 +775,7 @@ bool FivePosSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 			// Down
 			if (state != FIVEPOSSWITCH_DOWN) {
 				SwitchTo(FIVEPOSSWITCH_DOWN, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -783,7 +783,7 @@ bool FivePosSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 			// Up
 			if (state != FIVEPOSSWITCH_UP) {
 				SwitchTo(FIVEPOSSWITCH_UP, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -791,7 +791,7 @@ bool FivePosSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 			// Right
 			if (state != FIVEPOSSWITCH_RIGHT) {
 				SwitchTo(FIVEPOSSWITCH_RIGHT, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -799,14 +799,14 @@ bool FivePosSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 			// Left
 			if (state != FIVEPOSSWITCH_LEFT) {
 				SwitchTo(FIVEPOSSWITCH_LEFT, true);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
 		// Otherwise
 		if (state != FIVEPOSSWITCH_CENTER) {
 			SwitchTo(FIVEPOSSWITCH_CENTER, true);
-			Sclick.play();
+			Sclick.restart();
 		}
 	}
 	else if (IsSpringLoaded() && event == PANEL_MOUSE_LBUP && !IsHeld()) {
@@ -995,7 +995,7 @@ bool PushSwitch::CheckMouseClick(int event, int mx, int my) {
 
 	if (event & PANEL_MOUSE_LBDOWN) {
 		SwitchTo(1, true);
-		Sclick.play();
+		Sclick.restart();
 	} else if (event & PANEL_MOUSE_LBUP && !IsHeld()) {
 		SwitchTo(0, true);
 	}
@@ -1016,7 +1016,7 @@ bool PushSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 
 	if (event & PANEL_MOUSE_LBDOWN) {
 		SwitchTo(1, true);
-		Sclick.play();
+		Sclick.restart();
 	}
 	else if (event & PANEL_MOUSE_LBUP && !IsHeld()) {
 		SwitchTo(0, true);
@@ -1027,7 +1027,7 @@ bool PushSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 void PushSwitch::VesimSwitchTo(int newState) {
 	if (newState != state) {
 		SwitchTo(newState, true);
-		if (newState) Sclick.play();
+		if (newState) Sclick.restart();
 	}
 }
 
@@ -1052,11 +1052,11 @@ bool ToggledPushSwitch::CheckMouseClick(int event, int mx, int my) {
 	if (event == PANEL_MOUSE_LBDOWN) {
 		if (state) {
 			SwitchTo(0);
-			Sclick.play();
+			Sclick.restart();
 		}
 		else {
 			SwitchTo(1);
-			Sclick.play();
+			Sclick.restart();
 		}
 	}
 	return true;
@@ -1069,11 +1069,11 @@ bool ToggledPushSwitch::CheckMouseClickVC(int event, VECTOR3 &p)
 	if (event == PANEL_MOUSE_LBDOWN) {
 		if (state) {
 			SwitchTo(0);
-			Sclick.play();
+			Sclick.restart();
 		}
 		else {
 			SwitchTo(1);
-			Sclick.play();
+			Sclick.restart();
 		}
 	}
 	return true;
@@ -1866,7 +1866,7 @@ bool GuardedToggleSwitch::CheckMouseClick(int event, int mx, int my) {
 			else {
 				guardState = 1;
 			}
-			guardClick.play();
+			guardClick.restart();
 			return true;
 		}
 	}
@@ -2118,7 +2118,7 @@ bool GuardedPushSwitch::CheckMouseClick(int event, int mx, int my)
 			else {
 				guardState = 1;
 			}
-			guardClick.play();
+			guardClick.restart();
 			return true;
 		}
 	}
@@ -2140,7 +2140,7 @@ bool GuardedPushSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 		else {
 			guardState = 1;
 		}
-		guardClick.play();
+		guardClick.restart();
 		return true;
 
 	}
@@ -2332,7 +2332,7 @@ bool GuardedThreePosSwitch::CheckMouseClick(int event, int mx, int my) {
 			} else {
 				guardState = 1;
 			}
-			guardClick.play();
+			guardClick.restart();
 			return true;
 		}
 	} else if (event & (PANEL_MOUSE_LBDOWN | PANEL_MOUSE_LBUP)) {
@@ -2499,7 +2499,7 @@ bool ContinuousSwitch::SwitchTo(double newPosition)
 	if (state != oldState)
 	{
 		//Play sound
-		if (sclick.isValid()) sclick.play();
+		if (sclick.isValid()) sclick.restart();
 		return true;
 	}
 	return false;
@@ -3127,7 +3127,7 @@ bool RotationalSwitch::SwitchTo(int newValue) {
 
 	if (!position || (position->GetValue() != newValue)) {
 		SetValue(newValue);
-		if (soundEnabled) sclick.play();
+		if (soundEnabled) sclick.restart();
 		if (switchRow) {
 			if (switchRow->panelSwitches->listener) 
 				switchRow->panelSwitches->listener->PanelRotationalSwitchChanged(this);
@@ -3529,26 +3529,26 @@ bool ThumbwheelSwitch::CheckMouseClick(int event, int mx, int my) {
 			if (mx < (x + (width / 2.0))) {
 				if (state < maxState) {
 					SwitchTo(state + 1);
-					sclick.play();
+					sclick.restart();
 				}
 			}
 			else {
 				if (state > 0) {
 					SwitchTo(state - 1);
-					sclick.play();
+					sclick.restart();
 				}
 			}
 		} else {
 			if (my < (y + (height / 2.0))) {
 				if (state < maxState) {
 					SwitchTo(state + 1);
-					sclick.play();
+					sclick.restart();
 				}
 			}
 			else {
 				if (state > 0) {
 					SwitchTo(state - 1);
-					sclick.play();
+					sclick.restart();
 				}
 			}
 		}
@@ -3597,13 +3597,13 @@ bool ThumbwheelSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 	if (event == PANEL_MOUSE_LBDOWN) {
 		if (state < maxState) {
 			SwitchTo(state + 1);
-			sclick.play();
+			sclick.restart();
 		}
 	}
 	else {
 		if (state > 0) {
 			SwitchTo(state - 1);
-			sclick.play();
+			sclick.restart();
 		}
 	}
 
@@ -3614,7 +3614,7 @@ bool ThumbwheelSwitch::SwitchTo(int newState) {
 
 	if (newState >= 0 && newState <= maxState && state != newState) {
 		state = newState;
-		sclick.play();
+		sclick.restart();
 		if (callback)
 			callback->call(this);
 		return true;
@@ -5470,31 +5470,31 @@ bool HandcontrollerSwitch::CheckMouseClick(int event, int mx, int my) {
 		if (mx < (x + (width / 3.))) {
 			if (my < (y + (height * 2. / 3.))) {
 				state = 2;
-				sclick.play();
+				sclick.restart();
 			} else if (hasYawAxis) {
 				state = 5;
-				sclick.play();
+				sclick.restart();
 			}
 		} else if (mx > (x + (width * 2. / 3.))) {
 			if (my < (y + (height * 2. / 3.))) {
 				state = 1;
-				sclick.play();
+				sclick.restart();
 			} else if (hasYawAxis) {
 				state = 6;
-				sclick.play();
+				sclick.restart();
 			}
 		} else {
 			if (my < (y + (height / 2.))) {
 				state = 4;
-				sclick.play();
+				sclick.restart();
 			} else {
 				state = 3;
-				sclick.play();
+				sclick.restart();
 			}
 		}
 	} else if (event == PANEL_MOUSE_LBUP) {
 		state = 0;
-		sclick.play();
+		sclick.restart();
 	}
 	return true;
 }

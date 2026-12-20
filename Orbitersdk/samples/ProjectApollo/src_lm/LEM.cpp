@@ -206,11 +206,11 @@ void cbLMVesim(int inputID, int eventType, int newValue, void *pdata) {
 				state = pLM->AbortStageSwitch.GetState();
 				if (state == 0) {
 					pLM->AbortStageSwitch.SwitchTo(1);
-					pLM->Sclick.play();
+					pLM->Sclick.restart();
 				}
 				else if (state == 1) {
 					pLM->AbortStageSwitch.SwitchTo(0);
-					pLM->Sclick.play();
+					pLM->Sclick.restart();
 				}
 			}
 			break;
@@ -304,11 +304,11 @@ void cbLMVesim(int inputID, int eventType, int newValue, void *pdata) {
 		switch (inputID) {
 		case LM_BUTTON_DES_RATE_MINUS:
 			pLM->agc.SetInputChannelBit(016, DescendMinus, 0);
-			pLM->Sclick.play();;
+			pLM->Sclick.restart();;
 			break;
 		case LM_BUTTON_DES_RATE_PLUS:
 			pLM->agc.SetInputChannelBit(016, DescendPlus, 0);
-			pLM->Sclick.play();;
+			pLM->Sclick.restart();;
 			break;
 		case LM_BUTTON_DSKY_PRO:
 			pLM->dsky.ProceedReleased();
@@ -578,6 +578,11 @@ void LEM::Init()
 
 	th_hover[0] = 0;
 
+	// RCS sound state
+	RCSFiring = false;
+	RCSFireStartSysTime = 0.0;
+	RCSShutPending = false;
+
 	// Clobber checklist variables
 	for (int i = 0; i < 16; i++)
 	{
@@ -782,6 +787,7 @@ void LEM::LoadDefaultSounds()
 	soundlib.LoadSound(Afire, "des_abort.wav");
 	soundlib.LoadSound(RCSFireSound, RCSFIRE_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(RCSSustainSound, RCSSUSTAIN_SOUND, INTERNAL_ONLY);
+	soundlib.LoadSound(RCSShutSound, RCSSHUT_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(HatchOpenSound, HATCHOPEN_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(HatchCloseSound, HATCHCLOSE_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(GlycolPumpSound, "GlycolPump.wav", INTERNAL_ONLY);
@@ -866,9 +872,9 @@ int LEM::clbkConsumeDirectKey(char* kstate)
 	// Only override these keys if the user is holding no modifier keys, Alt only, or Ctrl + Alt.
 	if (GetAttitudeMode() == ATTITUDEMODE::ATTMODE_ROT && !(KEYMOD_CONTROL(kstate) && !KEYMOD_ALT(kstate)) && !KEYMOD_SHIFT(kstate)) {
 		// Possible deflection amounts are:
-		// No key modifiers: 11.5ï¿½ (max proportional rate, but not hardover)
-		// Alt: 13ï¿½ (full deflection, triggering hardover switches)
-		// Ctrl + Alt: 0.75ï¿½ (triggering out-of-detent switches, but not commanding thrust)
+		// No key modifiers: 11.5 (max proportional rate, but not hardover)
+		// Alt: 13 (full deflection, triggering hardover switches)
+		// Ctrl + Alt: 0.75 (triggering out-of-detent switches, but not commanding thrust)
 		double deflectionDegrees = KEYMOD_ALT(kstate) ? KEYMOD_CONTROL(kstate) ? 0.75 : 13.0 : 11.5;
 		double deflectionPercent = deflectionDegrees / 13.0;
 
@@ -1231,12 +1237,12 @@ int LEM::clbkConsumeBufferedKey(DWORD key, bool down, char *keystate) {
 			case OAPI_KEY_MINUS:
 				//increase descent rate
 				agc.SetInputChannelBit(016, DescendMinus, 0);
-				Sclick.play();
+				Sclick.restart();
 				break;
 			case OAPI_KEY_EQUALS:
 				//decrease descent rate
 				agc.SetInputChannelBit(016, DescendPlus, 0);
-				Sclick.play();
+				Sclick.restart();
 				break;
 
 			case OAPI_KEY_NUMPAD0:
@@ -2768,15 +2774,37 @@ void LEM::EngineSoundTimestep() {
 	}
 	// Play/stop sounds
 	if (on) {
-		if (RCSFireSound.isPlaying()) {
-			RCSSustainSound.play(LOOP);
-		}
-		else if (!RCSSustainSound.isPlaying()) {
+		// New firing
+		if (!RCSFiring) {
+			// Used to delay the shut sound for short pulses
+			RCSFireStartSysTime = oapiGetSysTime();
+			RCSShutPending = false;
+
+			// Explicitely do not restart that sound to prevent spamming it during CM short pulsing
+			// TODO: Maybe don't play that if shut sound is pending?
 			RCSFireSound.play();
 		}
-	}
-	else {
+		else {
+			RCSSustainSound.play(LOOP);
+		}			
+
+		RCSFiring = true;
+	} else {
+		if (RCSFiring) {
+			// Possibly delay the shut sound
+			RCSShutPending = true;
+		}
+
+		// Delay shut on short pulses
+		bool shutDelayElapsed = (oapiGetSysTime() - RCSFireStartSysTime >= RCSSHUT_SOUND_DELAY);
+		if (RCSShutPending && shutDelayElapsed) {
+			RCSFireSound.stop();
+			RCSShutSound.restart();
+			RCSShutPending = false;
+		}
+
 		RCSSustainSound.stop();
+		RCSFiring = false;
 	}
 
 	//APS/DPS sound

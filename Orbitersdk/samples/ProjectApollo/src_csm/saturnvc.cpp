@@ -2197,7 +2197,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 					c |= 01;
 					agc.SetInputChannel(032, c);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 510, 986, 0, 1648, 200, 200);			// UP
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					unsigned int c = agc.GetInputChannel(032);
@@ -2215,7 +2215,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 					c |= 02;
 					agc.SetInputChannel(032, c);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 510, 986, 400, 1648, 200, 200);		// DOWN
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					unsigned int c = agc.GetInputChannel(032);
@@ -2233,7 +2233,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 					c |= 020;
 					agc.SetInputChannel(032, c);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 510, 986, 600, 1648, 200, 200);		// RIGHT
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					unsigned int c = agc.GetInputChannel(032);
@@ -2251,7 +2251,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 					c |= 040;
 					agc.SetInputChannel(032, c);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 510, 986, 800, 1648, 200, 200);		// LEFT
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					unsigned int c = agc.GetInputChannel(032);
@@ -2269,7 +2269,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 					c |= 010;
 					agc.SetInputChannel(032, c);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 510, 986, 1200, 1648, 200, 200);		// LEFT
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					unsigned int c = agc.GetInputChannel(032);
@@ -2287,7 +2287,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 					c |= 04;
 					agc.SetInputChannel(032, c);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 510, 986, 1000, 1648, 200, 200);		// RIGHT
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					unsigned int c = agc.GetInputChannel(032);
@@ -2302,7 +2302,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 				if (event == PANEL_MOUSE_LBDOWN) {
 					optics.OpticsManualMovement |= 0x01;
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 1970, 980, 1400, 1648, 208, 208);		// UP
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					optics.OpticsManualMovement = 0;
@@ -2314,7 +2314,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 				if (event == PANEL_MOUSE_LBDOWN) {
 					optics.OpticsManualMovement |= 0x02;
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 1970, 980, 1816, 1648, 208, 208);		// DOWN
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					optics.OpticsManualMovement = 0;
@@ -2326,7 +2326,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 				if (event == PANEL_MOUSE_LBDOWN) {
 					optics.OpticsManualMovement |= 0x08;
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 1970, 980, 2024, 1648, 208, 208);		// RIGHT
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					optics.OpticsManualMovement = 0;
@@ -2338,7 +2338,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 				if (event == PANEL_MOUSE_LBDOWN) {
 					optics.OpticsManualMovement |= 0x04;
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 1970, 980, 2232, 1648, 208, 208);		// LEFT
-					ThumbClick.play();
+					ThumbClick.restart();
 				}
 				else {
 					optics.OpticsManualMovement = 0;
@@ -2350,7 +2350,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 				if (event == PANEL_MOUSE_LBDOWN) {
 					agc.SetInputChannelBit(016, 5, 1);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 2166, 1012, 1728, 1512, 104, 104);	// DOWN
-					Bclick.play();
+					Bclick.restart();
 				}
 				else {
 					agc.SetInputChannelBit(016, 5, 0);
@@ -2362,7 +2362,7 @@ bool Saturn::clbkVCMouseEvent (int id, int event, VECTOR3 &p)
 				if (event == PANEL_MOUSE_LBDOWN) {
 					agc.SetInputChannelBit(016, 6, 1);
 					oapiBlt(srf[SRF_VC_OPTICS_P122], srf[SRF_VC_OPTICS_P122], 2302, 1066, 1832, 1512, 104, 104);	// DOWN
-					Bclick.play();
+					Bclick.restart();
 				}
 				else {
 					agc.SetInputChannelBit(016, 6, 0);

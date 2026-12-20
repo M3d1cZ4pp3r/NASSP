@@ -1374,7 +1374,7 @@ bool EngineStopButton::Push()
 {
 	int newstate = !state;
 	if (ToggleSwitch::SwitchTo(newstate)) {
-		Sclick.play();
+		Sclick.restart();
 		return true;
 	}
 	return false;
@@ -1457,7 +1457,7 @@ bool LMAbortButton::SwitchTo(int newState)
 {
 	if (TwoPositionSwitch::SwitchTo(newState))
 	{
-		Sclick.play();
+		Sclick.restart();
 		//AbortWithDescentStage gets inverted in ApolloGuidance::SetInputChannelBit
 		if (state == 0) {
 			lem->agc.SetInputChannelBit(030, AbortWithDescentStage, true);
@@ -1523,7 +1523,7 @@ bool LMAbortStageButton::CheckMouseClick(int event, int mx, int my) {
 			else {
 				guardState = 1;
 			}
-			guardClick.play();
+			guardClick.restart();
 			return true;
 		}
 	}
@@ -1537,11 +1537,11 @@ bool LMAbortStageButton::CheckMouseClick(int event, int mx, int my) {
 
 			if (state == 0) {
 				SwitchTo(1);
-				Sclick.play();
+				Sclick.restart();
 			}
 			else if (state == 1) {
 				SwitchTo(0);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}
@@ -1559,7 +1559,7 @@ bool LMAbortStageButton::CheckMouseClickVC(int event, VECTOR3 &p) {
 		else {
 			guardState = 1;
 		}
-		guardClick.play();
+		guardClick.restart();
 		return true;
 
 	}
@@ -1568,11 +1568,11 @@ bool LMAbortStageButton::CheckMouseClickVC(int event, VECTOR3 &p) {
 
 			if (state == 0) {
 				SwitchTo(1);
-				Sclick.play();
+				Sclick.restart();
 			}
 			else if (state == 1) {
 				SwitchTo(0);
-				Sclick.play();
+				Sclick.restart();
 			}
 			return true;
 		}

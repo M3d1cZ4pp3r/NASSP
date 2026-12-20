@@ -2066,7 +2066,7 @@ bool SaturnEMSDvSetSwitch::CheckMouseClick(int event, int mx, int my)
 			break;
 	}
 	if (position && position != oldPos)
-		ClickSound.play();
+		ClickSound.restart();
 	return true;
 }
 
@@ -2094,7 +2094,7 @@ bool SaturnEMSDvSetSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 		break;
 	}
 	if (position && position != oldPos)
-		ClickSound.play();
+		ClickSound.restart();
 	return true;
 }
 
@@ -2184,7 +2184,7 @@ bool SaturnGuardedCabinPressureReliefLever::CheckMouseClick(int event, int mx, i
 			} else {
 				guardState = 1;
 			}
-			guardClick.play();
+			guardClick.restart();
 			return true;
 
 		} else {

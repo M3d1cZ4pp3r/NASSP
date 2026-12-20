@@ -1102,7 +1102,7 @@ bool LEM_DEDA::HasIntglPower()
 void LEM_DEDA::KeyClick()
 
 {
-	Sclick.play(NOLOOP);
+	Sclick.restart(NOLOOP);
 }
 
 void LEM_DEDA::Reset()

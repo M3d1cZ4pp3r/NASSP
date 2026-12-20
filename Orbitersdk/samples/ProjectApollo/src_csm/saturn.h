@@ -4497,9 +4497,22 @@ protected:
 	Sound CrewDeadSound;
 	Sound RCSFireSound;
 	Sound RCSSustainSound;
+	Sound RCSShutSound;
 	Sound HatchOpenSound;
 	Sound HatchCloseSound;
 	Sound EngineS;
+
+	bool RCSFiring;
+
+	///
+	/// Real time [s] of the last RCS ignition.
+	///
+	double RCSFireStartSysTime;
+
+	///
+	/// True if the RCS shut sound waits for the minimum ignition sound time.
+	///
+	bool RCSShutPending;
 
 	///
 	/// Drogue deployment message.

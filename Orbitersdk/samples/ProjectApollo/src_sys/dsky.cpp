@@ -392,7 +392,7 @@ void DSKY::SystemTimestep(double simdt)
 void DSKY::KeyClick()
 
 {
-	Sclick.play(NOLOOP);
+	Sclick.restart(NOLOOP);
 }
 
 void DSKY::SendKeyCode(int val)

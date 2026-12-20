@@ -663,6 +663,14 @@ bool Sound::play(int flags, double volume, int frequency /*= NULL*/)
 	return false;
 }
 
+bool Sound::restart(int flags, double volume, int frequency /*= NULL*/)
+
+{
+	stop();
+
+	return play(flags, volume, frequency);
+}
+
 void Sound::stop()
 
 {

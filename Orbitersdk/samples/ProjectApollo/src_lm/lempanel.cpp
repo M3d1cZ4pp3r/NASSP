@@ -2994,19 +2994,19 @@ void LEM::MousePanel_MFDButton(int mfd, int event, int mx, int my) {
 void LEM::SwitchClick()
 
 {
-	Sclick.play();
+	Sclick.restart();
 }
 
 void LEM::ButtonClick()
 
 {
-	Bclick.play(NOLOOP);
+	Bclick.restart(NOLOOP);
 }
 
 void LEM::GuardClick()
 
 {
-	Gclick.play(NOLOOP);
+	Gclick.restart(NOLOOP);
 }
 
 void LEM::VoxSound()

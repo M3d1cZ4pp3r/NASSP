@@ -4226,19 +4226,19 @@ void Saturn::MousePanel_MFDButton(int mfd, int event, int mx, int my) {
 void Saturn::SwitchClick()
 
 {
-	Sclick.play(NOLOOP);
+	Sclick.restart(NOLOOP);
 }
 
 void Saturn::ButtonClick()
 
 {
-	Bclick.play(NOLOOP);
+	Bclick.restart(NOLOOP);
 }
 
 void Saturn::GuardClick()
 
 {
-	Gclick.play(NOLOOP);
+	Gclick.restart(NOLOOP);
 }
 
 void Saturn::ProbeSound()

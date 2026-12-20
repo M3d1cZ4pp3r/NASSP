@@ -4155,13 +4155,37 @@ void Saturn::EnginesSoundTimestep() {
 	}
 	// Play/stop sounds
 	if (on) {
-		if (RCSFireSound.isPlaying()) {
-			RCSSustainSound.play(LOOP);
-		} else if (!RCSSustainSound.isPlaying()) {
+		// New firing
+		if (!RCSFiring) {
+			// Used to delay the shut sound for short pulses
+			RCSFireStartSysTime = oapiGetSysTime();
+			RCSShutPending = false;
+
+			// Explicitely do not restart that sound to prevent spamming it during CM short pulsing
+			// TODO: Maybe don't play that if shut sound is pending?
 			RCSFireSound.play();
-		}				
+		}
+		else {
+			RCSSustainSound.play(LOOP);
+		}			
+
+		RCSFiring = true;
 	} else {
+		if (RCSFiring) {
+			// Possibly delay the shut sound
+			RCSShutPending = true;
+		}
+
+		// Delay shut on short pulses
+		bool shutDelayElapsed = (oapiGetSysTime() - RCSFireStartSysTime >= RCSSHUT_SOUND_DELAY);
+		if (RCSShutPending && shutDelayElapsed) {
+			RCSFireSound.stop();
+			RCSShutSound.restart();
+			RCSShutPending = false;
+		}
+
 		RCSSustainSound.stop();
+		RCSFiring = false;
 	}
 
 	//Main engine sound

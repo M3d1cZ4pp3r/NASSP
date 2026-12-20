@@ -678,6 +678,11 @@ void Saturn::initSaturn()
 	TLISoundsLoaded = false;
 	IUSCContPermanentEnabled = true;
 
+	// RCS sound state
+	RCSFiring = false;
+	RCSFireStartSysTime = 0.0;
+	RCSShutPending = false;
+
 	cmpeva = false;
 
 	//
@@ -4849,6 +4854,7 @@ void Saturn::LoadDefaultSounds()
 	soundlib.LoadSound(CrewDeadSound, CREWDEAD_SOUND);
 	soundlib.LoadSound(RCSFireSound, RCSFIRE_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(RCSSustainSound, RCSSUSTAIN_SOUND, INTERNAL_ONLY);
+	soundlib.LoadSound(RCSShutSound, RCSSHUT_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(HatchOpenSound, HATCHOPEN_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(HatchCloseSound, HATCHCLOSE_SOUND, INTERNAL_ONLY);
 	soundlib.LoadSound(EngineS, MAIN_ENGINES_SOUND, INTERNAL_ONLY);
